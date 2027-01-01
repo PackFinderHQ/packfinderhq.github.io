@@ -30,21 +30,11 @@
  .card-main{grid-template-columns:104px minmax(0,1fr);gap:13px}
  .photo-zoom,.supplier-photo{width:104px;height:104px}
  .image-modal{padding:14px}
+</style>
 }
 
-</style>
 </head>
 <body>
-<header class="wrap nav"><div class="brand">Pack<span>Finder</span></div><small>PACKAGING, SENZA PERDERE TEMPO</small></header>
-<main>
-<section class="wrap hero">
- <div><div class="eyebrow">Il packaging giusto parte da qui</div><h1>Trova. Confronta.<br><span style="color:var(--green)">Spedisci.</span></h1><p>Confronta fornitori di scatole, buste ed etichette per il tuo negozio o e-commerce. Parti dalle quantità minime e dalle caratteristiche che contano davvero.</p><div class="trust"><span>Fornitori organizzati</span><span>Filtri semplici</span><span>Informazioni consultabili</span></div></div>
- <form class="searchbox" id="searchForm"><h2>Che cosa stai cercando?</h2>
-  <div class="field"><label for="category">TIPO DI PACKAGING</label><select id="category"><option value="all">Tutti i prodotti</option><option value="scatole">Scatole</option><option value="buste">Buste e spedizione</option><option value="etichette">Etichette e adesivi</option></select></div>
-  <div class="field"><label for="qty">QUANTITÀ INDICATIVA</label><select id="qty"><option value="all">Qualsiasi quantità</option><option value="small">Fino a 50 pezzi</option><option value="medium">51–250 pezzi</option><option value="large">Oltre 250 pezzi</option></select></div>
-  <div class="field"><label for="custom">PERSONALIZZAZIONE</label><select id="custom"><option value="all">Indifferente</option><option value="yes">La desidero</option><option value="no">Non necessaria</option></select></div>
-  <button class="btn" type="submit">Mostra i fornitori <span aria-hidden="true">→</span></button><p class="hint">Le schede riassumono informazioni pubblicate sui siti dei fornitori. Se un dato non è indicato, lo segnaliamo come da verificare. Controlla sempre prezzi, quantità e disponibilità sul sito prima di ordinare.</p>
- </form>
 </section>
 <section class="results wrap" id="results"><div class="sectiontop"><div><div class="eyebrow">Esplora il catalogo</div><h2>Fornitori in evidenza</h2><p id="count">24 schede di prodotti e soluzioni da 23 aziende.</p></div><div class="demo">CATALOGO IN AGGIORNAMENTO</div></div>
  <div class="cards" id="cards">
@@ -85,7 +75,17 @@
 <script>
 const imageModal=document.getElementById("imageModal");
 const imageModalContent=document.getElementById("imageModalContent");
-document.querySelectorAll(".photo-zoom").forEach(button=>button.addEventListener("click",()=>{const img=button.querySelector("img");imageModalContent.src=img.src;imageModalContent.alt=img.alt;imageModal.classList.add("open");}));
+document.querySelectorAll(".photo-zoom").forEach(button=>button.addEventListener(
+<header class="wrap nav"><div class="brand">Pack<span>Finder</span></div><small>PACKAGING, SENZA PERDERE TEMPO</small></header>
+<main>
+<section class="wrap hero">
+ <div><div class="eyebrow">Il packaging giusto parte da qui</div><h1>Trova. Confronta.<br><span style="color:var(--green)">Spedisci.</span></h1><p>Confronta fornitori di scatole, buste ed etichette per il tuo negozio o e-commerce. Parti dalle quantità minime e dalle caratteristiche che contano davvero.</p><div class="trust"><span>Fornitori organizzati</span><span>Filtri semplici</span><span>Informazioni consultabili</span></div></div>
+ <form class="searchbox" id="searchForm"><h2>Che cosa stai cercando?</h2>
+  <div class="field"><label for="category">TIPO DI PACKAGING</label><select id="category"><option value="all">Tutti i prodotti</option><option value="scatole">Scatole</option><option value="buste">Buste e spedizione</option><option value="etichette">Etichette e adesivi</option></select></div>
+  <div class="field"><label for="qty">QUANTITÀ INDICATIVA</label><select id="qty"><option value="all">Qualsiasi quantità</option><option value="small">Fino a 50 pezzi</option><option value="medium">51–250 pezzi</option><option value="large">Oltre 250 pezzi</option></select></div>
+  <div class="field"><label for="custom">PERSONALIZZAZIONE</label><select id="custom"><option value="all">Indifferente</option><option value="yes">La desidero</option><option value="no">Non necessaria</option></select></div>
+  <button class="btn" type="submit">Mostra i fornitori <span aria-hidden="true">→</span></button><p class="hint">Le schede riassumono informazioni pubblicate sui siti dei fornitori. Se un dato non è indicato, lo segnaliamo come da verificare. Controlla sempre prezzi, quantità e disponibilità sul sito prima di ordinare.</p>
+ </form>"click",()=>{const img=button.querySelector("img");imageModalContent.src=img.src;imageModalContent.alt=img.alt;imageModal.classList.add("open");}));
 function closeImageModal(){imageModal.classList.remove("open");imageModalContent.src="";}
 imageModal.addEventListener("click",e=>{if(e.target===imageModal||e.target.classList.contains("image-modal-close"))closeImageModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImageModal();});
